@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Påkrævet felt mangler: {$a}.';
 $string['skillimported'] = 'Skillen "{$a}" er importeret.';
 $string['skillinstructions'] = 'Instruktioner';
 $string['skillinstructions_help'] = 'Vejledning, der indlæses i chatten sammen med skillen. Medtag kun det, der ikke er indlysende: assistenten ser allerede alle indlæste funktioner og deres beskrivelser, så gentag ikke, hvad en funktion gør, og mind den ikke om indlysende parametre. Beskriv rækkefølgen i arbejdsgangen, beslutningerne og de faldgruber, beskrivelserne ikke dækker, og indled trin, der kun nogle gange gælder, med "Hvis ...".';
-$string['skillloadedevent'] = 'Skill indlæst · {$a}';
 $string['skillloadmode'] = 'Kan bruges';
 $string['skillloadmode_dynamic'] = 'Kun indlæst efter behov under chatten';
 $string['skillloadmode_help'] = 'Når en placering bruger skillen som indledende skill, føjes skillens instruktioner til systeminstruktionerne fra chattens start. Brug dette til at ændre, hvordan AI-agenten svarer.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Tilgængelige visninger';
 $string['viewtypes_alldisabled_warning'] = 'AI-agenten er ikke tilgængelig for nogen, fordi alle visninger er deaktiveret i <a href="{$a}">indstillingerne</a>.';
 $string['viewtypes_desc'] = 'De chatvisninger, brugerne kan åbne: et lille overlay i hjørnet af siden, et sidepanel ved siden af sideindholdet og chatsiden i fuld skærm. Fjern markeringen fra alle for midlertidigt at deaktivere AI-agenten for alle brugere.';
 $string['viewtypes_unavailable'] = 'AI-agenten er i øjeblikket ikke tilgængelig.';
-$string['welcome_skillsmore'] = '+{$a} til';
 $string['welcome_tryasking'] = 'Prøv at spørge';
 $string['welcomedesc'] = 'Spørg AI-agenten om dit websted, dine kurser, brugere eller indhold. Den kan læse og, med din godkendelse, foretage ændringer.';
 $string['welcometitle'] = 'Velkommen, {$a}';

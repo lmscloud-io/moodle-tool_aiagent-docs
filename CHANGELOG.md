@@ -3,6 +3,31 @@
 All notable changes to the tool_aiagent plugin are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [4.5.10] - 2026-11-04
+
+This release fixes two serious issues in background chats, a feature added in 4.5.9.
+
+### Added
+
+- **Site and course badges**: the AI agent can create and configure badges, award and revoke them
+  manually, and search badges and badge recipients.
+
+### Changed
+
+- The chat no longer shows its initial skills, as users may find them confusing. Administrators can
+  add this information to the welcome text if needed.
+
+### Fixed
+
+- Background chats: file and image functions failed on most site files other than chat attachments,
+  such as badge images, with "Cannot verify file access without an active session".
+- Background chats: a new chat opened in the panel while another chat was working showed that chat's
+  function calls and could not send messages.
+- Rubrics and marking guides: the AI agent no longer mixes up a criterion's name with its
+  description, and reading several assignments' rubrics no longer fails when one uses simple grading.
+- Function errors are clearer: a wrong parameter now tells the AI agent which one and why, even with
+  debugging off, and a long error is shortened in the chat.
+
 ## [4.5.9] - 2026-10-26
 
 ### Added

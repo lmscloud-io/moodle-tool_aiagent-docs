@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = '必須フィールドがありません: 
 $string['skillimported'] = 'スキル「{$a}」をインポートしました。';
 $string['skillinstructions'] = 'インストラクション';
 $string['skillinstructions_help'] = 'スキルが読み込まれるときにチャットへ読み込まれるガイダンスです。自明でない内容のみを含めてください。アシスタントは読み込まれたすべての関数とその説明をすでに見ているため、関数の動作を繰り返したり、当然のパラメータを渡すよう念を押したりしないでください。説明ではカバーされないワークフローの順序、判断およびつまずきやすい点を記述し、場合によってのみ適用される手順は「もし...」の形で書いてください。';
-$string['skillloadedevent'] = 'スキル読み込み · {$a}';
 $string['skillloadmode'] = '使用方法';
 $string['skillloadmode_dynamic'] = 'チャット中に必要に応じて読み込む場合のみ';
 $string['skillloadmode_help'] = '配置がこのスキルを初期スキルとして使用する場合、スキルのインストラクションはチャットの開始時からシステムインストラクションに追加されます。AIエージェントの応答の仕方を変えたい場合に使用してください。
@@ -547,7 +546,6 @@ $string['viewtypes'] = '利用可能なビュータイプ';
 $string['viewtypes_alldisabled_warning'] = '<a href="{$a}">設定</a>ですべてのビュータイプが無効にされているため、AIエージェントは誰も利用できません。';
 $string['viewtypes_desc'] = 'ユーザが開けるチャットビューです: ページの隅に表示される小さなオーバーレイ、ページコンテンツの横のサイドバー、およびフルスクリーンのチャットページです。AIエージェントをすべてのユーザに対して一時的に無効にするには、すべてのチェックを外してください。';
 $string['viewtypes_unavailable'] = 'AIエージェントは現在利用できません。';
-$string['welcome_skillsmore'] = '他{$a}件';
 $string['welcome_tryasking'] = '質問の例';
 $string['welcomedesc'] = 'あなたのサイト、コース、ユーザまたはコンテンツについてAIエージェントに質問してください。読み取りができ、あなたの承認があれば変更もできます。';
 $string['welcometitle'] = 'ようこそ、{$a}さん';

@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Champ obligatoire manquant : {$a}.';
 $string['skillimported'] = 'Aptitude « {$a} » importée.';
 $string['skillinstructions'] = 'Instructions';
 $string['skillinstructions_help'] = 'Consignes chargées dans le chat en même temps que l’aptitude. N’incluez que ce qui n’est pas évident : l’assistant voit déjà chaque fonction chargée et sa description, ne répétez donc pas ce que fait une fonction et ne lui rappelez pas de transmettre des paramètres évidents. Notez l’ordre du déroulement, les décisions et les pièges que les descriptions ne couvrent pas, et introduisez par « Si ... » les étapes qui ne s’appliquent que parfois.';
-$string['skillloadedevent'] = 'Aptitude chargée · {$a}';
 $string['skillloadmode'] = 'Peut être utilisée';
 $string['skillloadmode_dynamic'] = 'Uniquement chargée à la demande pendant le chat';
 $string['skillloadmode_help'] = 'Lorsqu’un placement utilise l’aptitude comme aptitude initiale, les instructions de l’aptitude sont ajoutées aux instructions système dès le début du chat. Utilisez ce mode pour modifier la façon dont l’agent IA répond.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Vues disponibles';
 $string['viewtypes_alldisabled_warning'] = 'L’agent IA n’est disponible pour personne, car toutes les vues sont désactivées dans les <a href="{$a}">paramètres</a>.';
 $string['viewtypes_desc'] = 'Les vues du chat que les utilisateurs peuvent ouvrir : une petite superposition dans le coin de la page, une barre latérale à côté du contenu de la page, et la page de chat en plein écran. Décochez tout pour désactiver temporairement l’agent IA pour tous les utilisateurs.';
 $string['viewtypes_unavailable'] = 'L’agent IA est actuellement indisponible.';
-$string['welcome_skillsmore'] = '+{$a} autres';
 $string['welcome_tryasking'] = 'Essayez de demander';
 $string['welcomedesc'] = 'Interrogez l’agent IA sur votre site, vos cours, vos utilisateurs ou vos contenus. Il peut lire et, avec votre approbation, apporter des modifications.';
 $string['welcometitle'] = 'Bienvenue, {$a}';

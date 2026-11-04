@@ -485,7 +485,6 @@ $string['skillimport_missingfield'] = 'Falta un campo obligatorio: {$a}.';
 $string['skillimported'] = 'Skill «{$a}» importada.';
 $string['skillinstructions'] = 'Instrucciones';
 $string['skillinstructions_help'] = 'Orientación que se carga en el chat cuando se carga la skill. Incluya solo lo que no sea evidente: el asistente ya ve todas las funciones cargadas y sus descripciones, así que no repita lo que hace una función ni le recuerde que pase parámetros obvios. Recoja el orden del flujo de trabajo, las decisiones y los detalles imprevistos que las descripciones no cubren, y formule los pasos que solo se aplican a veces empezando por «Si ...».';
-$string['skillloadedevent'] = 'Skill cargada · {$a}';
 $string['skillloadmode'] = 'Se puede usar';
 $string['skillloadmode_dynamic'] = 'Solo cargada bajo demanda durante el chat';
 $string['skillloadmode_help'] = 'Cuando una disposición usa la skill como skill inicial, sus instrucciones se añaden a las instrucciones del sistema desde el inicio del chat. Así puede cambiar cómo responde el agente de IA.
@@ -552,7 +551,6 @@ $string['viewtypes'] = 'Tipos de vista disponibles';
 $string['viewtypes_alldisabled_warning'] = 'El agente de IA no está disponible para nadie porque todos los tipos de vista están deshabilitados en las <a href="{$a}">configuraciones</a>.';
 $string['viewtypes_desc'] = 'Las vistas de chat que pueden abrir los usuarios: una pequeña ventana flotante en la esquina de la página, una barra lateral junto al contenido de la página y la página de chat a pantalla completa. Desmarque todas para deshabilitar temporalmente el agente de IA para todos los usuarios.';
 $string['viewtypes_unavailable'] = 'El agente de IA no está disponible en este momento.';
-$string['welcome_skillsmore'] = '+{$a} más';
 $string['welcome_tryasking'] = 'Intente preguntar';
 $string['welcomedesc'] = 'Pregunte al agente de IA sobre su sitio, sus cursos, sus usuarios o sus contenidos. Puede leer y, con su aprobación, hacer cambios.';
 $string['welcometitle'] = 'Bienvenido/a, {$a}';

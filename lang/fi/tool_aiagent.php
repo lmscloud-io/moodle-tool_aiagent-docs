@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Pakollinen kenttä puuttuu: {$a}.';
 $string['skillimported'] = 'Taito "{$a}" tuotu.';
 $string['skillinstructions'] = 'Ohjeet';
 $string['skillinstructions_help'] = 'Ohjeistus, joka ladataan chattiin taidon mukana. Sisällytä vain se, mikä ei ole itsestään selvää: avustaja näkee jo jokaisen ladatun toiminnon ja sen kuvauksen, joten älä toista sitä mitä toiminto tekee äläkä muistuta ilmeisistä parametreista. Kirjaa työnkulun järjestys, päätökset ja sudenkuopat, joita kuvaukset eivät kata, ja aloita vain joskus pätevät vaiheet sanoilla "Jos ...".';
-$string['skillloadedevent'] = 'Taito ladattu · {$a}';
 $string['skillloadmode'] = 'Voidaan käyttää';
 $string['skillloadmode_dynamic'] = 'Vain chatin aikana tarvittaessa ladattuna';
 $string['skillloadmode_help'] = 'Kun sijoittelu käyttää taitoa aloitustaitona, taidon ohjeet lisätään järjestelmäohjeisiin heti chatin alusta. Käytä tätä muuttaaksesi sitä, miten tekoälyagentti vastaa.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Käytettävissä olevat näkymätyypit';
 $string['viewtypes_alldisabled_warning'] = 'Tekoälyagentti ei ole kenenkään käytettävissä, koska kaikki näkymätyypit on poistettu käytöstä <a href="{$a}">asetuksissa</a>.';
 $string['viewtypes_desc'] = 'Chat-näkymät, joita käyttäjät voivat avata: pieni kelluva ikkuna sivun kulmassa, sivupalkki sivun sisällön vierellä ja koko näytön chat-sivu. Poista kaikki valinnat kytkeäksesi tekoälyagentin tilapäisesti pois käytöstä kaikilta käyttäjiltä.';
 $string['viewtypes_unavailable'] = 'Tekoälyagentti ei ole tällä hetkellä käytettävissä.';
-$string['welcome_skillsmore'] = '+{$a} muuta';
 $string['welcome_tryasking'] = 'Kokeile kysyä';
 $string['welcomedesc'] = 'Kysy tekoälyagentilta sivustostasi, kursseista, käyttäjistä tai sisällöstä. Se voi lukea tietoja ja luvallasi myös tehdä muutoksia.';
 $string['welcometitle'] = 'Tervetuloa, {$a}';

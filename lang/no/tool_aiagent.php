@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Obligatorisk felt mangler: {$a}.';
 $string['skillimported'] = 'Ferdigheten «{$a}» er importert.';
 $string['skillinstructions'] = 'Instruksjoner';
 $string['skillinstructions_help'] = 'Veiledning som lastes inn i chatten når ferdigheten lastes. Ta bare med det som ikke er opplagt: assistenten ser allerede alle lastede funksjoner og beskrivelsene deres, så ikke gjenta hva en funksjon gjør, og ikke minn den på å sende opplagte parametere. Fang opp rekkefølgen i arbeidsflyten, valgene og fallgruvene som beskrivelsene ikke dekker, og innled trinn som bare gjelder av og til, med «Hvis ...».';
-$string['skillloadedevent'] = 'Ferdighet lastet · {$a}';
 $string['skillloadmode'] = 'Kan brukes';
 $string['skillloadmode_dynamic'] = 'Bare lastet ved behov under chatten';
 $string['skillloadmode_help'] = 'Når en plassering bruker ferdigheten som startferdighet, legges instruksjonene i ferdigheten til systeminstruksjonene fra starten av chatten. Bruk dette til å endre hvordan KI-agenten svarer.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Tilgjengelige visninger';
 $string['viewtypes_alldisabled_warning'] = 'KI-agenten er ikke tilgjengelig for noen, fordi alle visninger er slått av i <a href="{$a}">innstillingene</a>.';
 $string['viewtypes_desc'] = 'Chatvisningene brukerne kan åpne: et lite overlegg i hjørnet av siden, et sidepanel ved siden av sideinnholdet, og chatsiden i fullskjerm. Fjern avkryssingen på alle for å slå av KI-agenten midlertidig for alle brukere.';
 $string['viewtypes_unavailable'] = 'KI-agenten er for tiden ikke tilgjengelig.';
-$string['welcome_skillsmore'] = '+{$a} til';
 $string['welcome_tryasking'] = 'Prøv å spørre';
 $string['welcomedesc'] = 'Spør KI-agenten om portalen din, om kurs, brukere eller innhold. Den kan lese og, med din godkjenning, gjøre endringer.';
 $string['welcometitle'] = 'Velkommen, {$a}';

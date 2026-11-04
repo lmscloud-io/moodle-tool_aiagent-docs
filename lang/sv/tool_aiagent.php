@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Obligatoriskt fält saknas: {$a}.';
 $string['skillimported'] = 'Färdigheten ”{$a}” har importerats.';
 $string['skillinstructions'] = 'Instruktioner';
 $string['skillinstructions_help'] = 'Vägledning som läses in i chatten när färdigheten läses in. Ta bara med sådant som inte är självklart: assistenten ser redan varje inläst funktion och dess beskrivning, så upprepa inte vad en funktion gör och påminn den inte om självklara parametrar. Fånga ordningen i arbetsflödet, valen och fallgroparna som beskrivningarna inte täcker, och inled steg som bara ibland gäller med ”Om ...”.';
-$string['skillloadedevent'] = 'Färdighet inläst · {$a}';
 $string['skillloadmode'] = 'Kan användas';
 $string['skillloadmode_dynamic'] = 'Endast inläst vid behov under chatten';
 $string['skillloadmode_help'] = 'När en placering använder färdigheten som inledande färdighet läggs dess instruktioner till i systeminstruktionerna från chattens början. Använd detta för att ändra hur AI-agenten svarar.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Tillgängliga vyer';
 $string['viewtypes_alldisabled_warning'] = 'AI-agenten är inte tillgänglig för någon eftersom alla vyer är inaktiverade i <a href="{$a}">inställningarna</a>.';
 $string['viewtypes_desc'] = 'De chattvyer som användarna kan öppna: ett litet överlägg i sidans hörn, en sidopanel bredvid sidinnehållet och chattsidan i helskärm. Avmarkera alla för att tillfälligt stänga av AI-agenten för alla användare.';
 $string['viewtypes_unavailable'] = 'AI-agenten är för närvarande inte tillgänglig.';
-$string['welcome_skillsmore'] = '+{$a} till';
 $string['welcome_tryasking'] = 'Prova att fråga';
 $string['welcomedesc'] = 'Fråga AI-agenten om din webbplats, dina kurser, användare eller innehåll. Den kan läsa och, med ditt godkännande, göra ändringar.';
 $string['welcometitle'] = 'Välkommen, {$a}';

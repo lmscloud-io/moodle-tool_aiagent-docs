@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Kohustuslik väli puudub: {$a}.';
 $string['skillimported'] = 'Oskus „{$a}“ imporditud.';
 $string['skillinstructions'] = 'Juhised';
 $string['skillinstructions_help'] = 'Juhised, mis laaditakse vestlusesse koos oskusega. Lisage ainult see, mis pole ilmselge: assistent näeb juba iga laaditud funktsiooni ja selle kirjeldust, seega ärge korrake, mida funktsioon teeb, ega tuletage talle meelde ilmselgeid parameetreid. Pange kirja tööjärjekord, otsused ja lõksud, mida kirjeldused ei kata, ning alustage ainult mõnikord kehtivaid samme sõnaga „Kui ...“.';
-$string['skillloadedevent'] = 'Oskus laaditud · {$a}';
 $string['skillloadmode'] = 'Saab kasutada';
 $string['skillloadmode_dynamic'] = 'Ainult vestluse ajal nõudmisel laadituna';
 $string['skillloadmode_help'] = 'Kui paigutus kasutab oskust algse oskusena, lisatakse oskuse juhised süsteemijuhistele kohe vestluse algusest. Kasutage seda, et muuta, kuidas AI-agent vastab.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Saadaolevad vaated';
 $string['viewtypes_alldisabled_warning'] = 'AI-agent pole kellelegi saadaval, sest <a href="{$a}">sätetes</a> on kõik vaated keelatud.';
 $string['viewtypes_desc'] = 'Vestlusvaated, mida kasutajad saavad avada: väike ülekate lehe nurgas, külgriba lehe sisu kõrval ja täisekraanil vestluse leht. Eemaldage kõik linnukesed, et AI-agent kõigi kasutajate jaoks ajutiselt välja lülitada.';
 $string['viewtypes_unavailable'] = 'AI-agent pole praegu saadaval.';
-$string['welcome_skillsmore'] = '+{$a} veel';
 $string['welcome_tryasking'] = 'Proovige küsida';
 $string['welcomedesc'] = 'Küsige AI-agendilt oma õpikeskkonna, kursuste, kasutajate või sisu kohta. Ta oskab lugeda ja teie kinnitusel ka muudatusi teha.';
 $string['welcometitle'] = 'Tere tulemast, {$a}';

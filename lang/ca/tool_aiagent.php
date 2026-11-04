@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Falta un camp obligatori: {$a}.';
 $string['skillimported'] = 'S\'ha importat l\'skill «{$a}».';
 $string['skillinstructions'] = 'Instruccions';
 $string['skillinstructions_help'] = 'Orientacions que es carreguen al xat quan es carrega l\'skill. Incloeu-hi només orientacions que no siguin evidents: l\'assistent ja veu totes les funcions carregades i la seva descripció, així que no repetiu què fa una funció ni li recordeu que passi paràmetres evidents. Recolliu l\'ordre del flux de treball, les decisions i els paranys que les descripcions no cobreixen, i formuleu els passos que només s\'apliquen de vegades amb «Si ...».';
-$string['skillloadedevent'] = 'Skill carregat · {$a}';
 $string['skillloadmode'] = 'Es pot utilitzar';
 $string['skillloadmode_dynamic'] = 'Només carregat a demanda durant el xat';
 $string['skillloadmode_help'] = 'Quan un emplaçament utilitza l\'skill com a skill inicial, les instruccions de l\'skill s\'afegeixen a les instruccions del sistema des de l\'inici del xat. Utilitzeu aquesta opció per canviar com respon l\'agent d\'IA.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Tipus de vista disponibles';
 $string['viewtypes_alldisabled_warning'] = 'L\'agent d\'IA no està disponible per a ningú perquè tots els tipus de vista estan deshabilitats als <a href="{$a}">paràmetres</a>.';
 $string['viewtypes_desc'] = 'Les vistes de xat que poden obrir els usuaris: una finestra flotant petita a la cantonada de la pàgina, una barra lateral al costat del contingut de la pàgina i la pàgina de xat a pantalla completa. Desmarqueu-les totes per deshabilitar temporalment l\'agent d\'IA per a tots els usuaris.';
 $string['viewtypes_unavailable'] = 'L\'agent d\'IA no està disponible en aquest moment.';
-$string['welcome_skillsmore'] = '+{$a} més';
 $string['welcome_tryasking'] = 'Proveu de preguntar';
 $string['welcomedesc'] = 'Pregunteu a l\'agent d\'IA sobre el vostre lloc, cursos, usuaris o contingut. Pot llegir i, amb la vostra aprovació, fer canvis.';
 $string['welcometitle'] = 'Hola, {$a}';

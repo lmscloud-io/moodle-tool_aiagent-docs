@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Verplicht veld ontbreekt: {$a}.';
 $string['skillimported'] = 'Vaardigheid "{$a}" geïmporteerd.';
 $string['skillinstructions'] = 'Instructies';
 $string['skillinstructions_help'] = 'Aanwijzingen die met de vaardigheid in de chat worden geladen. Neem alleen op wat niet vanzelf spreekt: de assistent ziet elke geladen functie met haar beschrijving, herhaal dus niet wat een functie doet en herinner hem niet aan voor de hand liggende parameters. Leg de volgorde van de werkwijze vast, de keuzes en de valkuilen die de beschrijvingen niet dekken, en begin stappen die maar soms gelden met "Als ...".';
-$string['skillloadedevent'] = 'Vaardigheid geladen · {$a}';
 $string['skillloadmode'] = 'Kan worden gebruikt';
 $string['skillloadmode_dynamic'] = 'Alleen naar behoefte geladen tijdens de chat';
 $string['skillloadmode_help'] = 'Wanneer een plaatsing de vaardigheid als initiële vaardigheid gebruikt, worden haar instructies vanaf het begin van de chat aan de systeeminstructies toegevoegd. Gebruik dit om te veranderen hoe de AI-agent antwoordt.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Beschikbare weergaven';
 $string['viewtypes_alldisabled_warning'] = 'De AI-agent is voor niemand beschikbaar, omdat alle weergaven in de <a href="{$a}">instellingen</a> zijn uitgeschakeld.';
 $string['viewtypes_desc'] = 'De chatweergaven die gebruikers kunnen openen: een kleine overlay in de hoek van de pagina, een zijbalk naast de pagina-inhoud en de chatpagina op volledig scherm. Vink alles uit om de AI-agent tijdelijk voor alle gebruikers uit te schakelen.';
 $string['viewtypes_unavailable'] = 'De AI-agent is momenteel niet beschikbaar.';
-$string['welcome_skillsmore'] = '+{$a} meer';
 $string['welcome_tryasking'] = 'Vraag bijvoorbeeld';
 $string['welcomedesc'] = 'Vraag de AI-agent naar je site, cursussen, gebruikers of inhoud. Hij kan lezen en, met jouw goedkeuring, wijzigingen aanbrengen.';
 $string['welcometitle'] = 'Welkom, {$a}';

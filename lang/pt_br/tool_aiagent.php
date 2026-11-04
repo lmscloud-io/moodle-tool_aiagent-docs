@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Campo obrigatório ausente: {$a}.';
 $string['skillimported'] = 'Habilidade "{$a}" importada.';
 $string['skillinstructions'] = 'Instruções';
 $string['skillinstructions_help'] = 'Orientações carregadas no chat quando a habilidade é carregada. Inclua apenas orientações não óbvias: o assistente já vê todas as funções carregadas e suas descrições, então não repita o que uma função faz nem o lembre de passar parâmetros óbvios. Registre a ordem do fluxo de trabalho, as decisões e as pegadinhas que as descrições não cobrem, e comece com "Se ..." os passos que só se aplicam às vezes.';
-$string['skillloadedevent'] = 'Habilidade carregada · {$a}';
 $string['skillloadmode'] = 'Pode ser usada';
 $string['skillloadmode_dynamic'] = 'Somente carregada sob demanda durante o chat';
 $string['skillloadmode_help'] = 'Quando um posicionamento usa a habilidade como habilidade inicial, as instruções da habilidade são adicionadas às instruções de sistema desde o início do chat. Use esta opção para mudar a forma como o agente de IA responde.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Tipos de visualização disponíveis';
 $string['viewtypes_alldisabled_warning'] = 'O agente de IA não está disponível para ninguém porque todos os tipos de visualização estão desabilitados nas <a href="{$a}">configurações</a>.';
 $string['viewtypes_desc'] = 'As visualizações de chat que os usuários podem abrir: uma pequena sobreposição no canto da página, uma barra lateral ao lado do conteúdo da página e a página de chat em tela cheia. Desmarque todas para desabilitar temporariamente o agente de IA para todos os usuários.';
 $string['viewtypes_unavailable'] = 'O agente de IA está indisponível no momento.';
-$string['welcome_skillsmore'] = '+{$a} mais';
 $string['welcome_tryasking'] = 'Experimente perguntar';
 $string['welcomedesc'] = 'Pergunte ao agente de IA sobre seu site, cursos, usuários ou conteúdo. Ele pode ler e, com sua aprovação, fazer alterações.';
 $string['welcometitle'] = 'Bem-vindo, {$a}';

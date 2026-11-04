@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Campo obbligatorio mancante: {$a}.';
 $string['skillimported'] = 'Skill "{$a}" importata.';
 $string['skillinstructions'] = 'Istruzioni';
 $string['skillinstructions_help'] = 'Indicazioni caricate nella chat insieme alla skill. Includere solo ciò che non è ovvio: l\'assistente vede già ogni funzione caricata con la sua descrizione, quindi non serve ripetere ciò che una funzione fa né ricordargli di passare i parametri più scontati. Annotare l\'ordine del flusso di lavoro, le decisioni e le insidie che le descrizioni non coprono, e introdurre con "Se ..." i passaggi che valgono solo in certi casi.';
-$string['skillloadedevent'] = 'Skill caricata · {$a}';
 $string['skillloadmode'] = 'Può essere usata';
 $string['skillloadmode_dynamic'] = 'Solo caricata all\'occorrenza durante la chat';
 $string['skillloadmode_help'] = 'Quando un posizionamento usa la skill come skill iniziale, le istruzioni della skill vengono aggiunte alle istruzioni di sistema fin dall\'inizio della chat. Usare questa modalità per cambiare il modo in cui risponde l\'agente IA.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Viste disponibili';
 $string['viewtypes_alldisabled_warning'] = 'L\'agente IA non è disponibile per nessuno perché tutte le viste sono disabilitate nelle <a href="{$a}">impostazioni</a>.';
 $string['viewtypes_desc'] = 'Le viste della chat che gli utenti possono aprire: un piccolo overlay nell\'angolo della pagina, una barra laterale accanto al contenuto della pagina e la pagina della chat a schermo intero. Deselezionarle tutte per disattivare temporaneamente l\'agente IA per tutti gli utenti.';
 $string['viewtypes_unavailable'] = 'L\'agente IA al momento non è disponibile.';
-$string['welcome_skillsmore'] = '+{$a} altre';
 $string['welcome_tryasking'] = 'Prova a chiedere';
 $string['welcomedesc'] = 'Chiedi all\'agente IA informazioni sul tuo sito, sui corsi, sugli utenti o sui contenuti. Può leggere e, con la tua approvazione, apportare modifiche.';
 $string['welcometitle'] = 'Benvenuto, {$a}';

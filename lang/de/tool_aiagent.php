@@ -480,7 +480,6 @@ $string['skillimport_missingfield'] = 'Pflichtfeld fehlt: {$a}.';
 $string['skillimported'] = 'Skill „{$a}“ importiert.';
 $string['skillinstructions'] = 'Anweisungen';
 $string['skillinstructions_help'] = 'Hinweise, die mit dem Skill in den Chat geladen werden. Nehmen Sie nur auf, was nicht offensichtlich ist: Der Assistent sieht jede geladene Funktion samt Beschreibung, wiederholen Sie also nicht, was eine Funktion tut, und erinnern Sie ihn nicht an naheliegende Parameter. Halten Sie die Reihenfolge des Ablaufs, die Entscheidungen und die Fallstricke fest, die in den Beschreibungen fehlen, und leiten Sie Schritte, die nur manchmal gelten, mit „Wenn ...“ ein.';
-$string['skillloadedevent'] = 'Skill geladen · {$a}';
 $string['skillloadmode'] = 'Verwendbar';
 $string['skillloadmode_dynamic'] = 'Nur bei Bedarf während des Chats geladen';
 $string['skillloadmode_help'] = 'Wenn eine Platzierung den Skill als anfänglichen Skill verwendet, werden seine Anweisungen ab dem Beginn des Chats zu den Systemanweisungen hinzugefügt. Nutzen Sie das, um zu ändern, wie der KI-Agent antwortet.
@@ -547,7 +546,6 @@ $string['viewtypes'] = 'Verfügbare Ansichten';
 $string['viewtypes_alldisabled_warning'] = 'Der KI-Agent steht niemandem zur Verfügung, weil in den <a href="{$a}">Einstellungen</a> alle Ansichten deaktiviert sind.';
 $string['viewtypes_desc'] = 'Die Chatansichten, die Nutzer/innen öffnen können: ein kleines Overlay in der Ecke der Seite, eine Seitenleiste neben dem Seiteninhalt und die Chatseite im Vollbild. Deaktivieren Sie alle, um den KI-Agenten vorübergehend für alle abzuschalten.';
 $string['viewtypes_unavailable'] = 'Der KI-Agent ist derzeit nicht verfügbar.';
-$string['welcome_skillsmore'] = '+{$a} weitere';
 $string['welcome_tryasking'] = 'Fragen Sie zum Beispiel';
 $string['welcomedesc'] = 'Fragen Sie den KI-Agenten zu Ihrer Website, zu Kursen, Nutzer/innen oder Inhalten. Er kann lesen und, mit Ihrer Bestätigung, Änderungen vornehmen.';
 $string['welcometitle'] = 'Willkommen, {$a}';

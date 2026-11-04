@@ -165,6 +165,29 @@ These services have been tested with the agent, including reading files. Use the
 
 Mistral keeps no files: a file the AI has read is sent with every request of the chat. Moonshot keeps no documents either: it extracts their text and the file is deleted straight away. Images read on Kimi stay in Moonshot's file storage until the chat is deleted, by the user or automatically after the chat retention period. Mistral does not commit to where requests to its global endpoint are processed, so sites that need processing in the EU should use the EU endpoint.
 
+## What the plugin sends to LMSCloud
+
+The plugin connects to `https://api.aiagent.lmscloud.io` only for the license and for feedback. Chats,
+course content and user data are never sent to LMSCloud: chats go from your Moodle server directly to
+the AI provider you configured.
+
+- **Activation**, when an admin enters the license key: the license key, the site URL, the Moodle
+  version and the plugin version.
+- **License check**, once a day at a random time, when an admin rechecks the license, and when the
+  plugin's materials are missing: the site's API key, the site URL, the Moodle version and the plugin
+  version. The answer includes a short-lived link from which the plugin downloads its materials
+  (skills, instructions and function descriptions).
+- **Deactivation**, when an admin deactivates the license: the site's API key.
+- **Feedback**, only when a user submits the feedback form: the rating, the selected categories, the
+  user's comment and a transcript of the rated exchange. The transcript has the user's question, the
+  assistant's replies and the names of the functions it called, without their arguments or results.
+  Email addresses are masked, and the user sees the transcript and can edit it before sending. The
+  submission also includes the Moodle and plugin versions, the language, the AI provider and model,
+  and a random site identifier that is not linked to the site URL or the license. You can turn
+  feedback off with the *Allow feedback* setting.
+
+The [Privacy Policy](https://lmscloud.io/products/ai-agent/privacy) says how LMSCloud handles this data.
+
 ## For plugin developers
 
 If you are developing a Moodle plugin that exposes web service functions and want them to work well with the AI agent, read [AIAGENT_WS_GUIDE.md](AIAGENT_WS_GUIDE.md), a short guide on function design, parameter descriptions, and metadata conventions that LLMs handle well.
@@ -174,4 +197,7 @@ If you are developing a Moodle plugin that exposes web service functions and wan
 Proprietary and commercial. Copyright (C) LMSCloud Limited. All rights reserved.
 
 This plugin is licensed, not sold, under the LMSCloud Commercial License. See the
-[LICENSE](LICENSE) file for the full terms. Unauthorised redistribution or resale is prohibited.
+[LICENSE](LICENSE) file for the full terms; the current version is published at
+https://lmscloud.io/products/ai-agent/license. Your use is also governed by the
+[Terms of Service](https://lmscloud.io/products/ai-agent/tos). Unauthorised redistribution or resale is
+prohibited.

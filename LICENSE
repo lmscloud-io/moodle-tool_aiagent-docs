@@ -14,74 +14,118 @@ the Licensor. The Software is licensed, not sold. By installing, copying or
 otherwise using the Software you agree to be bound by the terms of this License.
 If you do not agree to these terms, do not install or use the Software.
 
+Your use of the Software is also governed by the AI Agent for Moodle Terms of
+Service at https://lmscloud.io/products/ai-agent/tos (the "Terms"). The current
+version of this License is published at
+https://lmscloud.io/products/ai-agent/license. If copies of this License differ,
+that version governs.
+
+In this License, "Materials" means the skills, system instructions, built-in
+tool descriptions and schemas, prompts, documentation and any other content that
+the Licensor's hosted services provide for use with the Software, whether or not
+they are stored on your Moodle site.
+
 1. Grant of Licence
    Subject to your compliance with this License and, where applicable, payment of
    the relevant fees and possession of a valid licence key or subscription, the
    Licensor grants you a limited, non-exclusive, non-transferable, non-
-   sublicensable, revocable licence to install and use the Software on Moodle
-   site(s) that you own or operate, solely for your own internal purposes.
+   sublicensable, revocable licence to install and use the Software and the
+   Materials on Moodle site(s) that you own or operate, solely for your own
+   internal purposes. A free or evaluation licence is further limited to the
+   purposes that the Terms set out for it.
 
 2. Restrictions
    Except to the extent expressly permitted by this License or by mandatory
-   applicable law, you must not:
+   applicable law, you must not, and must not allow or help anyone else to:
    (a) copy, distribute, resell, rent, lease, lend, sublicense, publish, host for
-       third parties, or otherwise make the Software available to any third party;
-   (b) modify, adapt or create derivative works of the Software for the purpose of
-       distributing or making them available to any third party;
-   (c) remove, obscure or alter any copyright, licence or proprietary notices in
-       the Software;
-   (d) circumvent, disable or tamper with any licence-key, activation, usage-
+       third parties, or otherwise make the Software, the Materials or a licence
+       key available to any third party;
+   (b) modify, adapt or create derivative works of the Software or the Materials
+       for the purpose of distributing or making them available to any third
+       party;
+   (c) reverse engineer, decompile, disassemble or deobfuscate the Software, or
+       otherwise attempt to derive its source code, structure or algorithms;
+   (d) copy, extract, export or scrape the Materials, except as needed to run the
+       Software on the Moodle site(s) covered by your licence;
+   (e) use the Software, the Materials, the documentation or the output of the
+       Software, including by means of artificial intelligence tools, to develop,
+       operate, train or improve any product, service or model that performs the
+       same or a similar function as the Software, or that competes with the
+       Software or with the Licensor's commercial offerings;
+   (f) remove, obscure or alter any copyright, licence or proprietary notices in
+       the Software or the Materials;
+   (g) circumvent, disable or tamper with any licence-key, activation, usage-
        metering or other technical protection or entitlement mechanism, or use the
-       Software beyond the scope of the entitlement you have purchased;
-   (e) use the Software to develop or operate a product or service that competes
-       with the Software or with the Licensor's commercial offerings.
+       Software beyond the scope of the entitlement you have purchased or been
+       granted.
+   Nothing in this License restricts any act that mandatory law entitles you to
+   carry out, such as the acts permitted by Articles 5(3) and 6 of Directive
+   2009/24/EC on the legal protection of computer programs.
 
-3. Cloud Services and Licence Keys
+3. Confidentiality
+   The Materials, any non-public part of the Software (including the releases
+   available for download and the private source code repositories) and your
+   licence keys are the Licensor's confidential information. You must keep them
+   confidential, use them only as this License permits, and share them only with
+   your staff and contractors who need them for that purpose. This does not apply
+   to information that is or becomes public through no fault of yours.
+
+4. Your Staff and Contractors
+   You are responsible for making sure that your staff, contractors and anyone
+   else to whom you give access to the Software, the Materials or a licence key
+   comply with this License, and you are liable for any breach by them.
+
+5. Cloud Services and Licence Keys
    Certain features of the Software require connection to, and a valid licence
    for, the Licensor's hosted services. Access to those services is governed by
-   the applicable subscription terms and may cease if your licence or subscription
-   lapses. The Software may validate entitlements and report usage to the Licensor
-   for licensing, billing and abuse-prevention purposes.
+   the Terms and may cease if your licence or subscription lapses. The Software
+   contacts those services to activate and check your licence and to download
+   the Materials, and sends feedback only when a user submits it.
 
-4. Third-Party Components
+6. Third-Party Components
    The Software may include third-party components that are provided under their
    own licence terms. Those terms (where present in the distribution, e.g. in
    thirdpartylibs.xml or accompanying notices) govern your use of those components
    and, in the event of a conflict, take precedence over this License with respect
    to those components only.
 
-5. Ownership
-   The Software is and remains the exclusive property of the Licensor and its
-   licensors. All intellectual property rights in the Software are reserved. No
-   rights are granted to you other than as expressly set out in this License.
+7. Ownership
+   The Software and the Materials are and remain the exclusive property of the
+   Licensor and its licensors. All intellectual property rights in them are
+   reserved. No rights are granted to you other than as expressly set out in this
+   License.
 
-6. Term and Termination
+8. Term and Termination
    This License is effective until terminated. It terminates automatically,
-   without notice, if you breach any of its terms. The Licensor may also terminate
-   it where your licence or subscription ends. On termination you must cease all
-   use of the Software and destroy all copies in your possession or control.
-   Sections 2, 5, 7, 8 and 9 survive termination.
+   without notice, if you breach any of its terms. The Licensor may end a free
+   licence at any time. When this License terminates, or when your licence or
+   subscription ends, you must cease all use of the Software and the Materials
+   and destroy all copies in your possession or control, including downloaded
+   releases, copies of source code repositories and stored Materials. When a
+   licence or subscription ends, this does not apply to the extent that another
+   active licence from the Licensor covers that use.
+   Sections 2, 3, 4, 7, 9, 10 and 11 survive termination.
 
-7. Disclaimer of Warranty
+9. Disclaimer of Warranty
    THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
    KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT, TO THE
    MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
 
-8. Limitation of Liability
-   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
-   LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
-   PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA OR GOODWILL, ARISING OUT OF
-   OR IN CONNECTION WITH THE SOFTWARE OR THIS License. NOTHING IN THIS License
-   EXCLUDES OR LIMITS LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE
-   LAW.
+10. Limitation of Liability
+    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+    LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR
+    PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA OR GOODWILL, ARISING OUT OF
+    OR IN CONNECTION WITH THE SOFTWARE OR THIS LICENSE. NOTHING IN THIS LICENSE
+    EXCLUDES OR LIMITS LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER
+    APPLICABLE LAW.
 
-9. Governing Law
-   This License is governed by the laws of Ireland, and the courts of Ireland have
-   exclusive jurisdiction over any dispute arising out of or in connection with it.
+11. Governing Law
+    This License is governed by the laws of Ireland, and the courts of Ireland have
+    exclusive jurisdiction over any dispute arising out of or in connection with it.
 
-10. Contact
-    LMSCloud Limited — info@lmscloud.io
+12. Contact
+    LMSCloud Limited, info@lmscloud.io
 
 "Moodle" is a registered trademark of Moodle Pty Ltd. This plugin is an
 independent product and is not endorsed by or affiliated with Moodle Pty Ltd.

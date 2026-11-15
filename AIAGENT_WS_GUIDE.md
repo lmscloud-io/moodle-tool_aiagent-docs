@@ -4,11 +4,13 @@ This guide is for developers of Moodle plugins (any type) that expose web servic
 
 If you follow these recommendations, your plugin's functions will work well with the AI agent out of the box and won't need correction overrides.
 
+The worked example is [Kahoodle](https://github.com/marinaglancy/moodle-mod_kahoodle) (`mod_kahoodle`): its `db/services.php`, `classes/external/` and `skills/` apply everything in this guide.
+
 ## Test with the AI agent
 
 The single most valuable thing you can do is **actually test your functions with an AI agent**. Install the `tool_aiagent` plugin, enable your functions, and try asking the agent to perform realistic tasks. You will immediately see what confuses the LLM, what is missing, and what descriptions are ambiguous. Most issues in this guide are only obvious after you watch an LLM misuse a function.
 
-If you do not have access to the AI agent plugin, you can use [Moodle MCP](https://lmscloud.io/products/moodle-mcp/) or `webservice_mcp` from the Moodle plugins directory instead — both take the same approach of exposing web service functions as tools. Note that using MCP requires some extra setup: you need to enable web services, create a service that includes the functions you want to expose, and generate an access token for it. File upload support is also limited in Moodle MCP and missing entirely from `webservice_mcp`. For more on the advantages of using the AI agent directly, see <https://lmscloud.io/products/ai-agent>.
+If you do not have access to the AI agent plugin, you can use `webservice_mcp` from the Moodle plugins directory instead. It takes the same approach: it exposes the functions of an external service as MCP tools. It needs some extra setup: you need to enable web services, create a service that includes the functions you want to expose, and generate an access token for it. It has no file support of its own, so the model can upload a file only by passing its base64 content to `core_files_upload`, if that function is in the service. For more on the advantages of using the AI agent directly, see <https://lmscloud.io/products/ai-agent>.
 
 ## Function design
 
@@ -79,6 +81,30 @@ Similarly, if you reference something by ID in your write functions, make sure t
 
 Update flows also need a **raw read-back** function that returns text fields exactly as stored. Display-oriented read functions apply filters (multilang, autolink) whose output must never be written back through an update, so a lossless read-modify-write needs an unfiltered source. Name the returned fields the same as the update function's parameters so the caller can copy, modify and send them back.
 
+### Name functions the way the AI agent's own functions are named
+
+The AI agent's built-in functions follow one pattern, and the model handles functions that follow it best:
+
+| Name | Takes | Kahoodle |
+|---|---|---|
+| `create_X` (plural) | a list of items; returns the id of each item it created and a warning for each one that failed | `mod_kahoodle_create_modules`, `mod_kahoodle_create_questions` |
+| `update_X` (singular) | one id and only the fields that change | `mod_kahoodle_update_module`, `mod_kahoodle_update_question` |
+| `delete_X` (plural) | a list of ids | `mod_kahoodle_delete_questions` |
+| `get_X` (plural) | a parent id; a flag for the heavy fields | `mod_kahoodle_get_questions` |
+| `pre_update` | the ids to edit; returns the raw values named as `update_X` takes them | `mod_kahoodle_pre_update`, `mod_kahoodle_question_pre_update` |
+
+A change of position belongs in `update_X` (a `position` parameter), not in a function of its own. For an activity module, a `create_modules` function that creates several activities in one call saves the model a round trip per activity.
+
+### Leave completion and access restrictions to the AI agent
+
+Functions that create or update your activities need no completion or access restriction parameters. The AI agent sets both for an activity of any module: `x_core_completion_activity_update` does what core's bulk activity completion page does, and `x_core_availability_update` edits the restriction tree. Your module's own completion rules need no code either: the agent reads them from your `mod_form`'s `add_completion_rules()`, with the labels the form shows. Keep their element names suffixed with `get_suffix()`, as core's default completion page already requires, and make each label understandable without the rest of the form.
+
+A new activity should get the default completion of its type in the course, as the add form gives it. Start the data from `prepare_new_moduleinfo_data()`, which applies those defaults, before `add_moduleinfo()`. `mod_kahoodle_create_modules` does this, and neither of Kahoodle's module functions takes completion or restrictions.
+
+### Report partial failures as warnings
+
+A function that takes a list should not stop at the first item that fails. Process every item, return what succeeded, and describe each failure in an `external_warnings` structure, so the model can fix just that item. Note that `external_warnings` declares `warningcode` as `PARAM_ALPHANUM`: an error code with an underscore, such as `nopermissions_x`, makes the whole response fail validation. Strip it to letters and digits.
+
 ### Enumerate all valid values in descriptions
 
 If a parameter accepts a specific set of string values (e.g. `'ASC' | 'DESC'`, or a list of field names), **list every valid value in the description**. LLMs fabricate plausible-looking values that don't exist. Examples:
@@ -97,6 +123,21 @@ For example, if the input is `{"users": [{"id": 1, "field": "value"}]}`, the des
 > Users to update. Each entry must include the `id` plus only the fields that should change. Any field you omit will be left untouched.
 
 The same applies to single-item updates: attach the guidance to the object or parameter the LLM is filling in, not to the function description as a whole.
+
+**Make every optional top-level parameter `VALUE_DEFAULT` with a `null` default, never `VALUE_OPTIONAL`.** Core drops a missing `VALUE_OPTIONAL` key and passes the remaining parameters to `execute()` by position, so every later argument shifts into the wrong place. With a `null` default, `null` means "not given":
+
+```php
+public static function execute_parameters(): external_function_parameters {
+    return new external_function_parameters([
+        'questionid' => new external_value(PARAM_INT,
+            'Question id. Pass only the fields that change; the others stay.'),
+        'questiontext' => new external_value(PARAM_RAW, 'New question text', VALUE_DEFAULT, null),
+        'position' => new external_value(PARAM_INT, 'New position, 1-based', VALUE_DEFAULT, null),
+    ]);
+}
+```
+
+Inside a structure, `VALUE_OPTIONAL` is fine. A list parameter needs `NULL_ALLOWED` as its fifth argument to accept a `null` default.
 
 The function then has to honour that contract:
 
@@ -138,7 +179,7 @@ Two important details for AI agents specifically:
 - The description of the content field must explain how to reference embedded files (the `@@PLUGINFILE@@/filename.ext` syntax). Without this, the LLM will not know to embed images even if it created the draft area.
 - Separate inline attachments from regular attachments with distinct parameters (`inlineattachmentsid` vs `attachmentsid`).
 
-The AI agent's built-in `create_draft_file_area` tool (`upload_files` in Moodle MCP) creates draft areas and returns IDs, so the pattern works out of the box — but only if your parameters are documented this way.
+The AI agent's built-in `create_draft_file_area` tool creates draft areas and returns their IDs, so the pattern works out of the box, but only if your parameters are documented this way.
 
 **However, many core functions that should accept files do not.** For example, `core_course_create_courses` accepts a course summary (HTML) but has no way to embed images, and no way to upload a course image. To work around this, the AI agent plugin modifies some core functions to add file support (the plugin's `create_draft_file_area` tool together with the corrections file patch the schema). This works, but it is a maintenance burden we would rather not carry.
 
@@ -172,9 +213,22 @@ public static function execute(int $reportid): array {
 - **`is_called_by_ai_agent()`** tells you the AI agent is the caller, so other callers do not pay for a draft area they would never use.
 - **Use a draft area of the current user.** The agent never reads another user's draft areas.
 
-This works **only in the `tool_aiagent` plugin**. Called through web services or an MCP server (Moodle MCP, `webservice_mcp`), `is_called_by_ai_agent()` is false and no files are attached. For those consumers, offer an alternative way of downloading the files.
+This works **only in the `tool_aiagent` plugin**. Called through web services or an MCP server such as `webservice_mcp`, `is_called_by_ai_agent()` is false and no files are attached. For those consumers, offer an alternative way of downloading the files.
 
 ## Parameter and return descriptions
+
+### Write the function description as an advertisement
+
+The AI agent does not send every function to the model. It sends a catalogue of names and descriptions, and the model picks the functions it needs from it. **Only the first 200 characters of the description in `db/services.php` reach that catalogue.** Put in them what the function does and when to use it, lead with the verb and its synonyms, and name the function to call before or after it:
+
+- Bad: `'Add questions to an instance of Kahoodle'`
+- Good: `'Add (create, write, generate) questions to a Kahoodle activity, before its next round starts.'`
+
+Details about one parameter belong in that parameter's description, which the model reads only once it has picked the function.
+
+### Build descriptions from what is installed
+
+`execute_parameters()` runs whenever a client reads the function, so a description can list what is installed on this site. Kahoodle builds the description of `questionconfig` from its installed question types, each of which describes its own format; a question type added by another plugin appears without a change to the function. The AI agent's `x_core_availability_update` does the same with the enabled access restriction plugins.
 
 ### Spell out internal jargon
 
@@ -217,7 +271,7 @@ Some things to watch for:
 - **Date fields should say so**: `timecreated`, `timemodified`, `duedate` — not just `time` or `date`.
 - **Boolean fields should read as questions**: `isvisible`, `iscompleted`, `hasgrade` — not `flag` or `status`.
 
-You should still write clear descriptions on every return field (they are valuable for developers reading your code, and some tools do include them), but assume the LLM will only ever see the field names.
+The AI agent never sends the output schema to the model, but it shows each return field's description to the user as a tooltip in the details of a function call; `webservice_mcp` also includes the output schema in its list of tools. So write a clear description for every return field, for a person reading a result, and never put anything the model needs only there.
 
 ### Nesting is fine in return values
 
@@ -234,9 +288,54 @@ The AI agent plugin uses this field to decide whether a function is available to
 - Bad: `'moodle/course:create, moodle/course:visibility'` — visibility is optional, it filters the tool out for users who could actually call the function.
 - Good: `'moodle/course:create'`
 
-### `type` — `read` or `write`
+### `type` - `read` or `write`
 
 Set this accurately. `read` functions are safer for AI agents and can be enabled more liberally; `write` functions typically need more careful review. Getting this wrong means the user's role/permission filters will not match what you intended.
+
+### `ajax`
+
+Set `'ajax' => true` only for functions your own JavaScript calls. Without a `relevancescore` (see below), the AI agent starts an ajax function disabled, because most of them serve one page's JavaScript.
+
+### `tool_aiagent` - metadata only the AI agent reads
+
+A function's entry in `db/services.php` can carry a `tool_aiagent` key. Moodle core and other clients ignore it.
+
+```php
+'mod_kahoodle_create_questions' => [
+    'classname' => mod_kahoodle\external\create_questions::class,
+    'description' => 'Add (create, write, generate) questions to a Kahoodle activity, before its next round starts.',
+    'type' => 'write',
+    'capabilities' => 'mod/kahoodle:manage_questions',
+    'tool_aiagent' => [
+        'relevancescore' => 8,
+        'tags' => ['create', 'content', 'teacher'],
+    ],
+],
+```
+
+- **`relevancescore`**, 1 to 10: how useful the function is to an AI agent. 5 or more starts enabled, 1 to 4 starts disabled. Give the functions that only your pages' JavaScript calls a low score.
+- **`tags`**: labels that site administrators use to limit which functions a placement may use. Use the vocabulary of the AI agent's own functions: `read`, `create`, `update`, `delete`, `search`, `lookup`, `content`, `utility`, `trigger`, `bulk`, `destructive`, `moderation`, `preference`, `check`, `toggle`, and the audiences `admin`, `manager`, `teacher`, `student`.
+- **`component`**: the plugin or core subsystem the function works on, when it is not your plugin. The AI agent lists the function with that component's functions and hides it while that component is missing or disabled. Kahoodle Plus sets `'component' => 'mod_kahoodle'` for its statistics function.
+- **`envcheck`**: a condition on the site; the function is hidden while it is false. Only these forms are allowed, alone or joined with `||`:
+  - `$CFG->name` or `!empty($CFG->name)`, and `empty($CFG->name)`;
+  - `$CFG->name === 'value'`;
+  - `$CFG->name >= 503`, also `>`, `<` and `<=`;
+  - `get_config('plugin', 'name')`;
+  - a static method of a class in your plugin's own namespace, with no argument or one quoted argument, such as `\mod_kahoodle\local\helper::is_ready()`.
+
+An invalid key is ignored and reported with `debugging()`. When LMSCloud publishes metadata for the same function, LMSCloud's relevance, tags and `envcheck` are used instead. When a new version of your plugin changes the metadata, sites follow it, except for a value an administrator has changed.
+
+## Skills for the AI agent
+
+A skill is a set of instructions that the AI agent loads when a task needs it, together with the functions the task uses. A plugin can ship skills in a `skills/` directory:
+
+- One skill per file, named after the skill's short name, in the format the AI agent's skill export writes. A skill designed on a site and exported can be dropped in, and a file can be imported by hand.
+- The short name starts with your plugin's component and an underscore, such as `mod_kahoodle_questions`.
+- An optional `skills/README.md` explains the directory to people who browse your code.
+
+The AI agent adds the skills when your plugin is installed or upgraded, updates them with your new versions unless an administrator has changed them, and removes them with your plugin. Nothing reads the directory when the AI agent is not installed.
+
+Put in a skill what no single function description can say: how the functions combine, what users mean when they ask for something, and what fails silently. Do not repeat what the function and parameter descriptions already say, because the skill loads those descriptions too. Kahoodle's `skills/mod_kahoodle_questions.json` explains how to write questions for a live game and what rounds mean for editing, while the format of the answers stays in the description of `questionconfig`.
 
 ## Common pitfalls we corrected in core
 
@@ -253,7 +352,11 @@ The AI agent plugin ships with a corrections file (`data/corrections.json`) that
 
 - [ ] Flat parameter structures where possible
 - [ ] No conditional parameter types
-- [ ] Paired create/update and read/write functions
+- [ ] Paired create/update and read/write functions, named `create_X`, `update_X`, `delete_X`, `pre_update`
+- [ ] No completion or access restriction parameters on module functions; new activities get the default completion
+- [ ] Lists processed item by item, with an `external_warnings` entry per failure
+- [ ] Optional top-level parameters are `VALUE_DEFAULT` with `null`, never `VALUE_OPTIONAL`
+- [ ] The first 200 characters of the description say what the function does and when
 - [ ] ID lookup functions exist for every ID you require
 - [ ] All enum/allowed values listed in descriptions
 - [ ] `update` function tolerates unchanged parameters being passed
@@ -263,4 +366,6 @@ The AI agent plugin ships with a corrections file (`data/corrections.json`) that
 - [ ] Instance IDs vs course module IDs explicitly distinguished
 - [ ] `capabilities` lists only hard requirements
 - [ ] `type`, `loginrequired`, `ajax` set accurately
+- [ ] `tool_aiagent` metadata (relevance, tags) for every function, and a low relevance for those only your JavaScript calls
+- [ ] Skills in `skills/` for what the descriptions cannot say
 - [ ] Tested with an actual AI agent

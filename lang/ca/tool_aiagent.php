@@ -176,6 +176,7 @@ $string['feedbackthumbup'] = 'Aquesta resposta ha estat útil';
 $string['feedbackvalidation_categoryrequired'] = 'Seleccioneu almenys una categoria.';
 $string['functionapprovalneeded'] = 'Cal aprovació';
 $string['functionapprovalneededmany'] = '{$a} crides de funció necessiten aprovació';
+$string['functionapprove'] = 'Aprova';
 $string['functionapprovecount'] = 'Aprova {$a} crides';
 $string['functionavailable'] = 'Disponible';
 $string['functioncall_actions'] = 'Aprova o denega la crida de funció';

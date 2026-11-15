@@ -181,6 +181,7 @@ $string['feedbackthumbup'] = 'Esta respuesta fue útil';
 $string['feedbackvalidation_categoryrequired'] = 'Seleccione al menos una categoría.';
 $string['functionapprovalneeded'] = 'Se requiere aprobación';
 $string['functionapprovalneededmany'] = '{$a} llamadas a función requieren aprobación';
+$string['functionapprove'] = 'Aprobar';
 $string['functionapprovecount'] = 'Aprobar {$a} llamadas';
 $string['functionavailable'] = 'Disponible';
 $string['functioncall_actions'] = 'Aprobar o denegar la llamada a función';

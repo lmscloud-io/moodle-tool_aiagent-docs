@@ -3,6 +3,66 @@
 All notable changes to the tool_aiagent plugin are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [4.5.11] - 2026-11-15
+
+### Added
+
+- **H5P content**: the AI agent can create H5P content, and read and edit it wherever it is: in the
+  content bank, in H5P activities and in any text.
+- **Links to files**: the AI agent can store a link to a file instead of a copy, as the file picker's
+  "Link to the file" does.
+- **Support for third-party plugins**: a plugin can describe its web service functions for the AI
+  agent and ship its own skills, and the AI agent can set the completion of any activity type (see
+  AIAGENT_WS_GUIDE.md).
+
+### Changed
+
+- The license now also covers the content the cloud provides (skills, instructions and function
+  descriptions), adds confidentiality terms, and refers to the Terms of Service for evaluation licenses.
+- The license activation no longer sends the site name to LMSCloud. The daily license check now also
+  sends the Moodle version. The README lists everything the plugin sends.
+- Resizing or cropping an image keeps its format, so a JPEG photo stays a small JPEG instead of
+  becoming a much larger PNG. The AI agent can also choose PNG, JPEG, GIF or WebP.
+- The AI agent writes the description of an image to generate in the user's language, so it is
+  easier to review before approving.
+- An H5P activity the AI agent builds from a content bank item now links to it, as the file picker
+  does, so later edits to the item reach the activity. The AI agent can still copy it instead.
+- Improved translations: Arabic, French, German, Italian, Portuguese (Brazil), Japanese, Dutch,
+  Finnish, Hebrew.
+- The functions x_core_contentbank_create_h5p_content and x_core_contentbank_get_content_types are
+  replaced by x_core_h5p_create_content and x_core_h5p_get_content_types. Update any function rule
+  or skill that names them.
+- When LMSCloud updates a function's relevance or tags, the update now reaches sites that already have
+  the function, unless the site changed that value.
+
+### Fixed
+
+- Fixed a low-level security issue reported by mdlshield.com.
+- The AI agent could build an H5P activity from a content bank item in a course the user cannot
+  access, if it knew the item's id.
+- The AI agent could not edit a graded activity, such as an assignment, in languages that write
+  decimals with a comma, such as Spanish or German.
+- The AI agent could not set the grade to pass or the grade category of a forum's whole-forum
+  grading. It reported success, but nothing changed.
+- A chat could fail when the AI provider's model name was longer than 50 characters. On Moodle 5.3,
+  the AI usage report now shows the token counts of the AI agent's calls.
+- A chat with Gemini could get stuck after the AI agent failed to read a file.
+- The AI agent no longer spends minutes searching for a function this site does not have: after a few
+  searches in one request it tells the user what it could not do.
+- Editing a page, a group description or a workshop text with images could leave unused files
+  behind, so the AI agent often repeated the edit to remove them.
+- Searching the content bank without naming a course failed, so the AI agent had to search each
+  course separately.
+- The AI agent could not read the content of an H5P activity.
+- A new chat with no message yet now moves with you only to pages that offer it, instead of offering
+  to resume an older chat and showing a long address that widened the panel.
+- A function call the user denied no longer shows an English note, and a failed file upload shows
+  its error in the user's language.
+- Fixed wrapping of the "Worked for ... · 2 function calls" line in long translations.
+- Fixed the "Working for" clock jumping ahead when the auto-approve mode is changed during approval.
+- The AI agent button no longer appears on pages where the chat cannot open, such as during installation.
+- Improved display in right-to-left languages such as Arabic.
+
 ## [4.5.10] - 2026-11-04
 
 This release fixes two serious issues in background chats, a feature added in 4.5.9.

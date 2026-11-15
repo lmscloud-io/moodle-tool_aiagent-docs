@@ -1,4 +1,4 @@
-# AI Agent for Moodle
+# AI Agent for Moodle™
 
 > **This repository is a public issue tracker.** It carries no plugin source code; it mirrors the
 > README and changelog of the AI Agent for Moodle plugin, which is distributed separately. Please use
@@ -7,115 +7,35 @@
 > [`screenshots/`](screenshots), both refreshed at each release; translation fixes are welcome as pull
 > requests.
 
+[![MDL Shield](https://img.shields.io/endpoint?url=https%3A%2F%2Fmdlshield.com%2Fapi%2Fbadge%2Fpublisher%2Flmscloud%2Ftool_aiagent)](https://mdlshield.com/reviews/publisher/lmscloud/tool_aiagent)
+
 **Describe the task in plain words. The agent does it in your Moodle site.**
 
-Course content, databases, gradebooks, rubrics, dates, enrolments, reports: the AI agent works inside
-Moodle through the same functions Moodle itself uses, as the user who asks, with that user's permissions.
+A chat assistant that does the work inside Moodle, not just answers questions: it calls Moodle's own functions as
+the user who asks, with that user's permissions, and you approve each action.
 
-[**Try the live demo**](https://demo.lmscloud.io/) · [Pricing and licensing](https://lmscloud.io/products/ai-agent/) · [Every screen in every language](https://github.com/lmscloud-io/moodle-tool_aiagent-docs/tree/main/screenshots) · [Changelog](CHANGELOG.md)
+For Moodle 4.5 to 5.3. Works with the AI provider you already have. Built by [LMSCloud](https://lmscloud.io).
 
-For Moodle 4.5 to 5.3. Works with the AI provider you already have.
+[Product page](https://lmscloud.io/products/ai-agent) · [**Try the live demo**](https://demo.lmscloud.io/) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/lmscloud-io/moodle-tool_aiagent-docs/issues)
 
-## See what it does
+## See it work
 
-Every result below was made by the agent on a standard Moodle site, from the prompt shown.
+<a href="https://www.youtube.com/playlist?list=PLK0o1EnryDfY"><img src="https://lmscloud.io/images/aiagent/playlists/en.png" alt="AI agent for Moodle: watch the videos in English" width="600"></a>
 
-### Beautiful course content in one sentence
+Also in:
+<a href="https://www.youtube.com/playlist?list=PLUKvCPDVXOxg"><img src="https://lmscloud.io/images/aiagent/playlists/flags/es.svg" alt="" width="20"> Español</a> ·
+<a href="https://www.youtube.com/playlist?list=PLEdJsPrvPYHw"><img src="https://lmscloud.io/images/aiagent/playlists/flags/dk.svg" alt="" width="20"> Dansk</a> ·
+<a href="https://www.youtube.com/playlist?list=PLJYQ8D7j_fyw"><img src="https://lmscloud.io/images/aiagent/playlists/flags/fr.svg" alt="" width="20"> Français</a> ·
+<a href="https://www.youtube.com/playlist?list=PLVxd9fwxT7mA"><img src="https://lmscloud.io/images/aiagent/playlists/flags/de.svg" alt="" width="20"> Deutsch</a> ·
+<a href="https://www.youtube.com/playlist?list=PLB_VigAs98hE"><img src="https://lmscloud.io/images/aiagent/playlists/flags/globe.svg" alt="" width="15"> العربية</a> ·
+<a href="https://www.youtube.com/playlist?list=PLF3JtkFxpYNE"><img src="https://lmscloud.io/images/aiagent/playlists/flags/br.svg" alt="" width="20"> Português (Brasil)</a> ·
+<a href="https://www.youtube.com/playlist?list=PLRA6I9ijdNlk"><img src="https://lmscloud.io/images/aiagent/playlists/flags/jp.svg" alt="" width="20"> 日本語</a> ·
+<a href="https://www.youtube.com/playlist?list=PLFxjw3aBF0Vg"><img src="https://lmscloud.io/images/aiagent/playlists/flags/nl.svg" alt="" width="20"> Nederlands</a> ·
+<a href="https://www.youtube.com/playlist?list=PLS5FzSpIPDdA"><img src="https://lmscloud.io/images/aiagent/playlists/flags/it.svg" alt="" width="20"> Italiano</a> ·
+<a href="https://www.youtube.com/playlist?list=PLcz_84gKVEyA"><img src="https://lmscloud.io/images/aiagent/playlists/flags/fi.svg" alt="" width="20"> Suomi</a> ·
+<a href="https://www.youtube.com/playlist?list=PLTwhWp1QObcM"><img src="https://lmscloud.io/images/aiagent/playlists/flags/il.svg" alt="" width="20"> עברית</a>
 
-> Add a label to the General section: two colorful cards side by side, "What you will learn" and "Upon completion", each with a short list with colored bullet icons.
-
-![A Moodle course page with two colorful cards created by the AI agent](https://lmscloud.io/images/aiagent/showcase/cards.jpg)
-
-### A spreadsheet becomes a Database activity
-
-> In Week 2 create a database activity from this file. Use radio/multi-select field types where applicable. Insert the first 5 records with images.
-
-> I want the list view to look like the attached image.
-
-![A Moodle Database activity with plant entries shown as photo cards](https://lmscloud.io/images/aiagent/showcase/database.jpg)
-
-### A thousand clicks, one prompt
-
-> The course now starts on Monday 2 November. Adjust all dates: each week starts on Monday at 8am, assignments are due on Friday at 6pm of the same week.
-
-The course start, every section's availability and every assignment's due date, updated in one go.
-
-![The Activities overview of a Moodle course with the new Friday 6 PM due dates](https://lmscloud.io/images/aiagent/showcase/dates.jpg)
-
-### Gradebook setup without the gradebook jargon
-
-> The course final grade should include 10% for attendance (to be filled in manually), and the last assignment should be worth twice as much as any other assignment. Organise grades into two categories: assignments and attendance.
-
-![Moodle gradebook setup with Assignments at 90% and Attendance at 10%](https://lmscloud.io/images/aiagent/showcase/gradebook.jpg)
-
-### A rubric from a PDF, ready to grade with
-
-> Create an assignment where students have to hand me a physical paper. I want to use this rubric for assessment.
-
-![An assignment's Advanced grading page with a four-criteria rubric created from a PDF](https://lmscloud.io/images/aiagent/showcase/rubric.jpg)
-
-### Ask about your course, get a straight answer
-
-> Is the course completion up to date? Check that every activity with completion tracking is included in the course completion criteria.
-
-The agent reads the actual settings and tells you exactly what is missing. It changes nothing until you say so.
-
-![The agent's answer listing two activities missing from the course completion criteria, next to Moodle's course completion settings](https://lmscloud.io/images/aiagent/showcase/completion.jpg)
-
-### Your own launchers, welcome text and suggested prompts
-
-Put task-specific buttons on the pages where the work happens. Each one opens the agent with its own
-welcome text, suggested prompts and skills, so teachers start from a click instead of a blank box.
-You can set all of this up in the admin screens, or just ask the agent to do it.
-
-![A course page with a custom AI agent launcher menu and its welcome screen with suggested prompts](https://lmscloud.io/images/aiagent/showcase/launcher.jpg)
-
-> Create an accordion explaining the four urban habitat types covered in Week 1
-
-![An accordion on a Moodle course page, created from a suggested prompt](https://lmscloud.io/images/aiagent/showcase/accordion.jpg)
-
-In this example we had a skill that instructs the agent how to create interactive elements. You can
-create your own skills for UI elements, course structure, validation, gradebook configuration,
-anything you need.
-
-## What's inside
-
-- **About 300 Moodle functions, ready to use.** We reviewed and rated more than 700 standard web service
-  functions, enabled the useful ones, and rewrote descriptions and fixed behaviour where language models
-  went wrong with them.
-- **170+ functions written for the agent**, for jobs Moodle's built-in functions can't do:
-  - working with files and images: read, resize, crop, convert, unpack archives, generate new images
-  - creating and configuring 20+ types of activity
-  - access restrictions on activities and sections
-  - gradebook categories and weights
-  - rubrics and marking guides
-  - and more with every release
-- **Extensible by any plugin.** Web service functions from other plugins are picked up automatically.
-  See [AIAGENT_WS_GUIDE.md](AIAGENT_WS_GUIDE.md) for how to make yours work well with language models,
-  or ask us to build the plugin you need: [support@lmscloud.io](mailto:support@lmscloud.io).
-- **Skills.** Ten ready-made skills for multi-step jobs (gradebook setup, rubrics, Database, Lesson,
-  Workshop, Feedback, access restrictions and more), plus your own for the way your institution works.
-- **Launchers** on the pages you choose, with welcome text, suggested prompts and starting skills.
-- **Attach your files.** PDFs, spreadsheets and images for the AI to read (on supported models), or to
-  pass straight on to Moodle.
-- **Your AI provider.** OpenAI, Azure OpenAI, Google Gemini, Claude (Anthropic) and OpenAI-compatible
-  endpoints, through Moodle's own AI subsystem. You pay your provider directly; no per-message fees from us.
-- **Translated into 21 languages**, with right-to-left support and Moodle 5.3 dark mode. Browse
-  [every screen in every language](https://github.com/lmscloud-io/moodle-tool_aiagent-docs/tree/main/screenshots)
-  before you install.
-- **You stay in control.** Approve each action, or choose an auto-approve level (read-only, safe, all).
-  Actions run as the current user with full Moodle capability checks, and every request is logged in
-  Moodle's AI usage reports.
-- **Thoroughly tested and actively maintained.** Over 2,000 automated unit tests and 200+ end-to-end
-  scenarios run on every supported Moodle version with PostgreSQL and MariaDB before each release.
-
-## Who builds it
-
-AI Agent is built by Marina Glancy at [LMSCloud](https://lmscloud.io). Marina has worked with Moodle for
-15 years, including at Moodle HQ, with seven years as a senior technical architect on the Moodle
-Workplace team.
-
-## Getting started
+## Installation
 
 1. Install the plugin to `public/admin/tool/aiagent`.
 2. Configure at least one AI provider in *Site administration > AI*. The AI agent uses the configuration for the "Generate text" action.
@@ -138,7 +58,7 @@ example while tuning skills, add this line to `config.php`:
 $CFG->forced_plugin_settings['tool_aiagent']['show_search_tools_calls'] = 1;
 ```
 
-## Model support
+## AI providers
 
 Moodle core's AI subsystem is single-shot (no multi-turn conversation, tool calling, or file delivery), so the agent plugin needs a per-provider adapter for each AI provider. New providers won't work with the agent until that adapter is added, even if they already work elsewhere in Moodle.
 
@@ -201,3 +121,6 @@ This plugin is licensed, not sold, under the LMSCloud Commercial License. See th
 https://lmscloud.io/products/ai-agent/license. Your use is also governed by the
 [Terms of Service](https://lmscloud.io/products/ai-agent/tos). Unauthorised redistribution or resale is
 prohibited.
+
+The word Moodle and associated Moodle logos are trademarks or registered trademarks of Moodle Pty Ltd or its related
+affiliates.

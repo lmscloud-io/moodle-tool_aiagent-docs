@@ -176,6 +176,7 @@ $string['feedbackthumbup'] = 'Этот ответ был полезным';
 $string['feedbackvalidation_categoryrequired'] = 'Выберите хотя бы одну категорию.';
 $string['functionapprovalneeded'] = 'Требуется одобрение';
 $string['functionapprovalneededmany'] = 'Вызовов функций ждут одобрения: {$a}';
+$string['functionapprove'] = 'Одобрить';
 $string['functionapprovecount'] = 'Одобрить вызовы ({$a})';
 $string['functionavailable'] = 'Доступна';
 $string['functioncall_actions'] = 'Одобрить или отклонить вызов функции';

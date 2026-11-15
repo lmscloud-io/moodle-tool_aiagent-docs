@@ -176,6 +176,7 @@ $string['feedbackthumbup'] = 'Αυτή η απάντηση ήταν χρήσιμ
 $string['feedbackvalidation_categoryrequired'] = 'Επιλέξτε τουλάχιστον μία κατηγορία.';
 $string['functionapprovalneeded'] = 'Απαιτείται έγκριση';
 $string['functionapprovalneededmany'] = 'Κλήσεις λειτουργιών που χρειάζονται έγκριση: {$a}';
+$string['functionapprove'] = 'Έγκριση';
 $string['functionapprovecount'] = 'Έγκριση {$a} κλήσεων';
 $string['functionavailable'] = 'Διαθέσιμη';
 $string['functioncall_actions'] = 'Έγκριση ή απόρριψη κλήσης λειτουργίας';

@@ -176,6 +176,7 @@ $string['feedbackthumbup'] = 'See vastus oli abiks';
 $string['feedbackvalidation_categoryrequired'] = 'Valige vähemalt üks kategooria.';
 $string['functionapprovalneeded'] = 'Vajab kinnitust';
 $string['functionapprovalneededmany'] = 'Kinnitust vajavaid funktsioonikutseid: {$a}';
+$string['functionapprove'] = 'Kinnita';
 $string['functionapprovecount'] = 'Kinnita {$a} kutset';
 $string['functionavailable'] = 'Saadaval';
 $string['functioncall_actions'] = 'Kinnita funktsioonikutse või keeldu sellest';

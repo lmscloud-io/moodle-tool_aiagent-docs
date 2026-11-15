@@ -176,6 +176,7 @@ $string['feedbackthumbup'] = 'Det här svaret var till hjälp';
 $string['feedbackvalidation_categoryrequired'] = 'Välj minst en kategori.';
 $string['functionapprovalneeded'] = 'Godkännande krävs';
 $string['functionapprovalneededmany'] = '{$a} funktionsanrop behöver godkännas';
+$string['functionapprove'] = 'Godkänn';
 $string['functionapprovecount'] = 'Godkänn {$a} anrop';
 $string['functionavailable'] = 'Tillgänglig';
 $string['functioncall_actions'] = 'Godkänn eller avslå funktionsanrop';

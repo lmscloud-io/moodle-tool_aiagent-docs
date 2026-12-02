@@ -224,7 +224,7 @@ The AI agent does not send every function to the model. It sends a catalogue of 
 - Bad: `'Add questions to an instance of Kahoodle'`
 - Good: `'Add (create, write, generate) questions to a Kahoodle activity, before its next round starts.'`
 
-Details about one parameter belong in that parameter's description, which the model reads only once it has picked the function.
+Details about one parameter belong in that parameter's description, which the model reads only once it has picked the function. Keep the whole description under 300 characters: it is sent with every request while the function is loaded. Do not name capabilities in it either; the AI agent already hides a function from a user who cannot call it (see `capabilities` below).
 
 ### Build descriptions from what is installed
 
@@ -308,13 +308,34 @@ A function's entry in `db/services.php` can carry a `tool_aiagent` key. Moodle c
     'capabilities' => 'mod/kahoodle:manage_questions',
     'tool_aiagent' => [
         'relevancescore' => 8,
-        'tags' => ['create', 'content', 'teacher'],
+        'tags' => ['teacher', 'create', 'content'],
     ],
 ],
 ```
 
 - **`relevancescore`**, 1 to 10: how useful the function is to an AI agent. 5 or more starts enabled, 1 to 4 starts disabled. Give the functions that only your pages' JavaScript calls a low score.
-- **`tags`**: labels that site administrators use to limit which functions a placement may use. Use the vocabulary of the AI agent's own functions: `read`, `create`, `update`, `delete`, `search`, `lookup`, `content`, `utility`, `trigger`, `bulk`, `destructive`, `moderation`, `preference`, `check`, `toggle`, and the audiences `admin`, `manager`, `teacher`, `student`.
+- **`tags`**: labels that site administrators use to limit which functions a placement may use, for example `{"tag": "student"}` for a placement for students or `{"not": {"tag": "personaldata"}}` to keep personal data away from the AI provider. Administrators rely on them, so tag every function that fits, and use only these tags:
+  - Role, at least one, and every one that would realistically ask for the function:
+    - `student`: a learner doing their coursework: viewing content, submitting, attempting, posting, their own grades and progress.
+    - `teacher`: an editing or non-editing teacher in their course: building content, grading, the course's participants and groups.
+    - `manager`: a category or site manager: courses across categories, user accounts, cohorts, site-wide frameworks and reports.
+    - `admin`: site administration: configuration, plugins, web services, privacy.
+
+    A function every user needs, such as one for their own profile or messages, gets all four.
+  - What the function changes, only for `write` functions: `create` (adds records), `update` (changes records or state, including logging a view), `delete` (removes or irreversibly wipes data, also when an update deletes related records).
+  - Side effects:
+    - `send`: the function can deliver a message, notification or email to people other than the caller, also when only an optional parameter or a setting turns that on.
+    - `external`: the function contacts a service outside the Moodle site.
+  - `personaldata`: the output can contain identifying fields of a user, the caller included: name, email, username, user ID number, phone, address, profile picture, other profile fields. A file's `author` counts. User ids, grades and submissions without the author's name do not.
+  - Domain, optional:
+    - `content`: course structure and teaching materials.
+    - `participation`: what participants do and produce, such as submissions, attempts, posts, entries, completion and logs.
+    - `grading`: grades, feedback, rubrics, scales and the gradebook setup. Functions that create or update a graded activity get it too, since its settings decide the grade item.
+    - `users`: accounts, enrolments, roles, groups and cohorts.
+  - Kind:
+    - `lookup`: the main output is a list of items: the function searches, lists or browses them, so the agent can find one or its id.
+    - `utility`: a general helper tied to no domain.
+    - `ui`: serves your plugin's pages or the mobile app, such as logging a view or saving a display preference, rather than a task a user would ask for.
 - **`component`**: the plugin or core subsystem the function works on, when it is not your plugin. The AI agent lists the function with that component's functions and hides it while that component is missing or disabled. Kahoodle Plus sets `'component' => 'mod_kahoodle'` for its statistics function.
 - **`envcheck`**: a condition on the site; the function is hidden while it is false. Only these forms are allowed, alone or joined with `||`:
   - `$CFG->name` or `!empty($CFG->name)`, and `empty($CFG->name)`;

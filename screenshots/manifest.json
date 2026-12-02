@@ -1,8 +1,8 @@
 {
-  "release": "4.5.11",
-  "version": 2026111500,
-  "commit": "8354d96289fdc45a725663cbd67e984a9cdf5f40",
-  "generated": "2026-11-15T02:29:10Z",
+  "release": "4.5.12",
+  "version": 2026120200,
+  "commit": "2da4a7310983e64eb5c99a55d0e0b61e354f2bdf",
+  "generated": "2026-12-02T21:29:04Z",
   "versions": {
     "405": {"moodle": "4.5", "shots": 43, "languages": ["ar", "ca", "da", "de", "el", "en", "en_us", "es", "es_co", "es_mx", "et", "fi", "fr", "he", "it", "ja", "nl", "no", "pt_br", "ru", "sv", "uk"]},
     "500": {"moodle": "5.0", "shots": 43, "languages": ["ar", "ca", "da", "de", "el", "en", "en_us", "es", "es_co", "es_mx", "et", "fi", "fr", "he", "it", "ja", "nl", "no", "pt_br", "ru", "sv", "uk"]},

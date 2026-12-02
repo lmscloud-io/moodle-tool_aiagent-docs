@@ -3,6 +3,38 @@
 All notable changes to the tool_aiagent plugin are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [4.5.12] - 2026-12-02
+
+### Added
+
+- **Amazon Bedrock**: OpenAI models on Amazon Bedrock work through the OpenAI provider with a Bedrock API
+  key, including functions and reading PDF, Word, Excel and image files.
+- **Files in H5P content**: the AI agent can put images, audio, video and other files into the H5P
+  content it creates or edits, instead of linking to files elsewhere on the site.
+- **Recycle bin**: the AI agent can list and restore deleted activities and courses from the recycle
+  bin.
+
+### Changed
+
+- **New function tags**: each function is tagged by role, by what it changes, whether it sends messages,
+  contacts other services or returns personal data. Placement function rules using old tags need updating.
+- **Reviewed functions**: clearer descriptions for over 600 functions help the AI agent pick the right one,
+  and about 200 functions are now offered to exactly the users who can use them.
+
+### Fixed
+
+- Fixed a low-level security issue reported by mdlshield.com.
+- Fixed security issues found in an internal review; details are withheld until sites have had time to
+  upgrade.
+- Changes made by the AI agent no longer lose related data, for example the images in an edited question,
+  a released assignment grade, an LTI 1.3 tool's client ID or a course's place as a prerequisite.
+- Generating an image no longer pays the AI provider for up to four images when only one is kept.
+- A function that failed part way could make the AI agent lose the rest of its reply.
+- The AI agent can read an H5P file attached to the chat. To change it, it first puts the file in the
+  content bank, an H5P activity or a text, as the user prefers.
+- Fixed the ID number uniqueness check when creating or editing an activity.
+- In the function call details, formatted text shows the images the AI agent uploaded for it.
+
 ## [4.5.11] - 2026-11-15
 
 ### Added

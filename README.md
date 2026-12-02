@@ -1,12 +1,5 @@
 # AI Agent for Moodle™
 
-> **This repository is a public issue tracker.** It carries no plugin source code; it mirrors the
-> README and changelog of the AI Agent for Moodle plugin, which is distributed separately. Please use
-> the issues here to report bugs and request features. It also carries the plugin's language packs in
-> [`lang/`](lang) and a screenshot of every screen in every language in
-> [`screenshots/`](screenshots), both refreshed at each release; translation fixes are welcome as pull
-> requests.
-
 [![MDL Shield](https://img.shields.io/endpoint?url=https%3A%2F%2Fmdlshield.com%2Fapi%2Fbadge%2Fpublisher%2Flmscloud%2Ftool_aiagent)](https://mdlshield.com/reviews/publisher/lmscloud/tool_aiagent)
 
 **Describe the task in plain words. The agent does it in your Moodle site.**
@@ -17,6 +10,12 @@ the user who asks, with that user's permissions, and you approve each action.
 For Moodle 4.5 to 5.3. Works with the AI provider you already have. Built by [LMSCloud](https://lmscloud.io).
 
 [Product page](https://lmscloud.io/products/ai-agent) · [**Try the live demo**](https://demo.lmscloud.io/) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/lmscloud-io/moodle-tool_aiagent-docs/issues)
+
+> **Issue tracker, changelog, language packs and screenshots for AI Agent for Moodle (`tool_aiagent`).**
+> This repository carries no plugin source code; the plugin is distributed separately. Please use the
+> issues here to report bugs and request features. The plugin's language packs are in [`lang/`](lang)
+> and a screenshot of every screen in every language is in [`screenshots/`](screenshots), both
+> refreshed at each release; translation fixes are welcome as pull requests.
 
 ## See it work
 
@@ -33,7 +32,8 @@ Also in:
 <a href="https://www.youtube.com/playlist?list=PLFxjw3aBF0Vg"><img src="https://lmscloud.io/images/aiagent/playlists/flags/nl.svg" alt="" width="20"> Nederlands</a> ·
 <a href="https://www.youtube.com/playlist?list=PLS5FzSpIPDdA"><img src="https://lmscloud.io/images/aiagent/playlists/flags/it.svg" alt="" width="20"> Italiano</a> ·
 <a href="https://www.youtube.com/playlist?list=PLcz_84gKVEyA"><img src="https://lmscloud.io/images/aiagent/playlists/flags/fi.svg" alt="" width="20"> Suomi</a> ·
-<a href="https://www.youtube.com/playlist?list=PLTwhWp1QObcM"><img src="https://lmscloud.io/images/aiagent/playlists/flags/il.svg" alt="" width="20"> עברית</a>
+<a href="https://www.youtube.com/playlist?list=PLTwhWp1QObcM"><img src="https://lmscloud.io/images/aiagent/playlists/flags/il.svg" alt="" width="20"> עברית</a> ·
+<a href="https://www.youtube.com/playlist?list=PLAyg_fP07Ybs"><img src="https://lmscloud.io/images/aiagent/playlists/flags/gr.svg" alt="" width="20"> Ελληνικά</a>
 
 ## Installation
 
@@ -69,10 +69,11 @@ Currently supported:
 - **Google Gemini**: `aiprovider_gemini`, standard plugin in Moodle 5.2+. On earlier versions (Moodle 4.5+), install the third-party [`aiprovider_gemini`](https://moodle.org/plugins/aiprovider_gemini).
 - **Claude / Anthropic**: `aiprovider_anthropic`, standard plugin in Moodle 5.3+. On earlier versions, install the third-party [`aiprovider_anthropic`](https://moodle.org/plugins/aiprovider_anthropic) (Moodle 4.5+) or [`aiprovider_claude`](https://moodle.org/plugins/aiprovider_claude) (Moodle 5.0+).
 - **OpenAI-compatible** endpoints: Ollama, DeepSeek, Groq, Open WebUI, etc. These haven't been explicitly tested but may work, except the ones listed below.
+- **Amazon Bedrock**: OpenAI models through the OpenAI provider, see the table below. The AWS Bedrock provider plugin (`aiprovider_awsbedrock`) is not supported yet.
 
 We recommend using modern models. Older models may not be capable enough to cope with Moodle's complexity and the large number of available tools. The set of available features also depends on the chosen model, for example, file handling, web search, and similar capabilities may or may not be supported. Review the *AI agent settings* before you start working.
 
-AI file reading (for example, summarising a PDF) works on Claude models, OpenAI models via the Responses API, Gemini models (uploaded on demand to the Files API and reused across the conversation), and on the Kimi (Moonshot) and Mistral APIs. With any model, files attached to the chat can be passed through to Moodle web service functions, for example to set a user picture or attach a file to a forum post.
+AI file reading (for example, summarising a PDF) works on Claude models, OpenAI models via the Responses API, Gemini models (uploaded on demand to the Files API and reused across the conversation), on the Kimi (Moonshot) and Mistral APIs, and on OpenAI models on Amazon Bedrock. With any model, files attached to the chat can be passed through to Moodle web service functions, for example to set a user picture or attach a file to a forum post.
 
 ### Tested OpenAI-compatible endpoints
 
@@ -82,8 +83,9 @@ These services have been tested with the agent, including reading files. Use the
 |---|---|---|
 | **Mistral** | `https://api.mistral.ai/v1/chat/completions` or `https://api.eu.mistral.ai/v1/chat/completions` | PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx), PNG, JPEG, GIF, WebP and text files. Images need a model with vision. |
 | **Kimi** (Moonshot) | `https://api.moonshot.ai/v1/chat/completions` | Documents such as PDF and Office files (Moonshot extracts the text), images, and text files. |
+| **Amazon Bedrock** (OpenAI models) | `https://bedrock-runtime.<region>.amazonaws.com/openai/v1/chat/completions`. The API key is a Bedrock API key, and the model is a Bedrock model id such as `global.openai.gpt-6-luna`. | PDF, Word (.docx), Excel (.xlsx), PNG, JPEG, GIF, WebP and text files. gpt-oss models read text files only. |
 
-Mistral keeps no files: a file the AI has read is sent with every request of the chat. Moonshot keeps no documents either: it extracts their text and the file is deleted straight away. Images read on Kimi stay in Moonshot's file storage until the chat is deleted, by the user or automatically after the chat retention period. Mistral does not commit to where requests to its global endpoint are processed, so sites that need processing in the EU should use the EU endpoint.
+Mistral keeps no files: a file the AI has read is sent with every request of the chat. Amazon Bedrock keeps no files either: a file is sent with the request, once on the Responses API and with every request on Chat Completions. On the Responses API, Bedrock stores the chat's responses for 30 days in the Region that served them; the agent deletes them when the chat is deleted. Moonshot keeps no documents either: it extracts their text and the file is deleted straight away. Images read on Kimi stay in Moonshot's file storage until the chat is deleted, by the user or automatically after the chat retention period. Mistral does not commit to where requests to its global endpoint are processed, so sites that need processing in the EU should use the EU endpoint.
 
 ## What the plugin sends to LMSCloud
 
